@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Dunia Kecil Kita — Hadiah Spesial</title>
+  <meta name="description" content="Website hadiah digital romantis interaktif untuk orang tersayang dengan mini-game puzzle, animasi bunga mekar, dan semesta kenangan.">
+  
+  <!-- Google Fonts: Cormorant Garamond, Outfit, Caveat, Playfair Display -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ==============================================
+       AUDIO CONTROL & SOUND SYSTEM
+  ============================================== -->
+  <button id="audioToggleBtn" class="audio-toggle-btn" aria-label="Toggle Musik Romantis" title="Putar / Hentikan Musik">
+    <i class="fa-solid fa-volume-xmark" id="audioIcon"></i>
+    <div class="audio-waves" id="audioWaves">
+      <span></span><span></span><span></span>
+    </div>
+  </button>
+
+  <!-- Background Music Audio Element (collab_song.mp3) -->
+  <audio id="bgAudio" loop preload="auto" src="assets/collab_song.mp3">
+    <source src="assets/collab_song.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- ==============================================
+       STAGE 1: SLIDING HEART PUZZLE
+  ============================================== -->
+  <section id="stagePuzzle" class="stage-section stage-active">
+    <div class="stage-container puzzle-container">
+      <div class="puzzle-header">
+        <h1 class="puzzle-title" id="puzzleTitle">Susun potongannya untuk membuka</h1>
+        <p class="puzzle-subtitle" id="puzzleSubtitle">Geser potongan ke tempat yang kosong</p>
+      </div>
+
+      <!-- 2x2 Puzzle Board -->
+      <div class="puzzle-card-wrapper">
+        <div class="puzzle-board" id="puzzleBoard">
+          <!-- 4 tiles will be rendered dynamically by JavaScript -->
+        </div>
+      </div>
+
+      <!-- Preview Image Button -->
+      <div class="puzzle-footer">
+        <button id="btnPreviewImage" class="btn-preview-image" aria-label="Lihat Gambar Utuh">
+          <div class="preview-thumb-icon">
+            <img src="assets/heart_puzzle.jpg" alt="Miniatur Hati">
+          </div>
+          <span>GAMBAR UTUH</span>
+        </button>
+      </div>
+
+      <!-- Quick Solve / Hint helper for smooth testing -->
+      <button id="btnQuickSolve" class="btn-quick-solve" title="Selesaikan Cepat (Bantuan)">
+        <i class="fa-solid fa-wand-magic-sparkles"></i>
+      </button>
+    </div>
+  </section>  <!-- ==============================================
+       STAGE 2: FLOWER BLOOM ANIMATION ("BUKA TUTUP")
+  ============================================== -->
+  <section id="stageFlowerBloom" class="stage-section stage-hidden">
+    <div class="flower-bloom-container">
+      <!-- Dark Mauve Background matching Screenshot 3 & 4 -->
+      <div class="bloom-backdrop"></div>
+
+      <!-- Ambient Glow Behind Heart -->
+      <div class="heart-ambient-glow"></div>
+
+      <!-- Center Dedication Text: "untuk Ummah" / "DARI ZULL" -->
+      <div class="heart-center-text" id="heartCenterText">
+        <h2 class="heart-for-text">untuk Ummah</h2>
+        <p class="heart-from-text">DARI ZULL</p>
+      </div>
+
+      <!-- Heart Path Floral Formation & Scattered Flowers Container -->
+      <div class="flower-scatter-container" id="flowerScatterContainer">
+        <!-- Botanical flowers rendered dynamically -->
+      </div>
+
+      <!-- Full Screen Flower Wall Curtain (Bottom-to-Top Wave Curtain matching Screenshot 2) -->
+      <div class="flower-bottom-curtain" id="flowerBottomCurtain">
+        <div class="curtain-flower-layer-1" style="background-image: url('assets/flower_wall.jpg');"></div>
+        <div class="curtain-flower-layer-2" style="background-image: url('assets/flower_wall.jpg');"></div>
+      </div>
+
+      <!-- Romantic Particle & Sparkle Stream -->
+      <canvas id="bloomSparklesCanvas" class="bloom-sparkles-canvas"></canvas>
+
+      <!-- Instant Continue Button in case user wants to jump directly to Stage 3 -->
+      <button id="btnSkipStage2" class="btn-skip-stage2" title="Lanjut ke Semesta Cinta">
+        <span>Buka Semesta</span> <i class="fa-solid fa-arrow-right"></i>
+      </button>
+    </div>
+  </section>
+
+  <!-- ==============================================
+       STAGE 3: DUNIA KECIL KITA (INTERACTIVE LOVE UNIVERSE)
+  ============================================== -->
+  <section id="stageUniverse" class="stage-section stage-hidden">
+    <div class="universe-container">
+      <!-- Space & Nebula Particles Background -->
+      <div class="nebula-glow nebula-1"></div>
+      <div class="nebula-glow nebula-2"></div>
+      <div class="nebula-glow nebula-3"></div>
+      <canvas id="starsCanvas" class="stars-canvas"></canvas>
+      <canvas id="floatingPetalsCanvas" class="floating-petals-canvas"></canvas>
+
+      <!-- Shooting Stars Stream -->
+      <div class="shooting-stars-container">
+        <div class="shooting-star star-1"></div>
+        <div class="shooting-star star-2"></div>
+        <div class="shooting-star star-3"></div>
+      </div>
+
+      <!-- Floating Mini Love Pills / Quote Badges -->
+      <div class="floating-love-pill pill-left">
+        <i class="fa-solid fa-heart"></i>
+        <span>Khairo Ummah & Zull 💙</span>
+      </div>
+      <div class="floating-love-pill pill-right">
+        <i class="fa-solid fa-sparkles"></i>
+        <span>Birunya cinta kita ✨</span>
+      </div>
+
+      <!-- Universe Header -->
+      <header class="universe-header">
+        <p class="universe-subtext">KHUSUS UNTUK <span id="recipientNameHeader">KHAIRO UMMAH DALIMUNTHE</span></p>
+        <h2 class="universe-title">Dunia kecil kita</h2>
+      </header>
+
+      <!-- Solar System / 3D Orbiting Center Stage -->
+      <div class="orbit-stage" id="orbitStage">
+        <!-- Orbital Rings / Planetary 3D Ring Paths -->
+        <div class="orbit-ring orbit-ring-inner"></div>
+        <div class="orbit-ring orbit-ring-outer"></div>
+        <div class="orbit-ring orbit-ring-glow"></div>
+
+        <!-- 3D Translucent Glowing Crystal Heart Center (Pure Transparent PNG - No Background) -->
+        <div class="heart-planet-center" id="heartPlanetCenter">
+          <div class="heart-shape-3d">
+            <img src="assets/heart_3d.png?v=4" alt="3D Crystal Heart Planet" class="heart-3d-img">
+          </div>
+        </div>
+
+        <!-- 3D Orbit Carousel Track (Rotating Real Items: Foto 1, Foto 2, Foto 3, Kolase, Bouquet, Collab Song, Surat, Kue Ultah) -->
+        <div class="orbit-carousel-track" id="orbitCarouselTrack">
+          <!-- 1. Foto 1 -->
+          <div class="carousel-item" data-index="0" id="nodePhoto1" role="button" tabindex="0" onclick="handleNodeClick('nodePhoto1')">
+            <div class="node-card photo-card">
+              <div class="node-thumbnail">
+                <img src="assets/photo1.jpg" alt="Foto Kenangan 1">
+              </div>
+              <div class="node-tag">
+                <i class="fa-solid fa-image"></i>
+                <span>Foto 1</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. Foto 2 -->
+          <div class="carousel-item" data-index="1" id="nodePhoto2" role="button" tabindex="0" onclick="handleNodeClick('nodePhoto2')">
+            <div class="node-card photo-card">
+              <div class="node-thumbnail">
+                <img src="assets/photo2.jpg" alt="Foto Kenangan 2">
+              </div>
+              <div class="node-tag">
+                <i class="fa-solid fa-camera"></i>
+                <span>Foto 2</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. Foto 3 -->
+          <div class="carousel-item" data-index="2" id="nodePhoto3" role="button" tabindex="0" onclick="handleNodeClick('nodePhoto3')">
+            <div class="node-card photo-card">
+              <div class="node-thumbnail">
+                <img src="assets/photo3.jpg" alt="Foto Kenangan 3">
+              </div>
+              <div class="node-tag">
+                <i class="fa-solid fa-heart"></i>
+                <span>Foto 3</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4. Kolase Foto -->
+          <div class="carousel-item" data-index="3" id="nodeKolase" role="button" tabindex="0" onclick="handleNodeClick('nodeKolase')">
+            <div class="node-card kolase-card">
+              <div class="node-thumbnail">
+                <img src="assets/kolase.png" alt="Kolase Kenangan">
+              </div>
+              <div class="node-tag">
+                <i class="fa-solid fa-border-all"></i>
+                <span>Kolase</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 5. Bouquet Bunga Biru -->
+          <div class="carousel-item" data-index="4" id="nodeBouquet" role="button" tabindex="0" onclick="handleNodeClick('nodeBouquet')">
+            <div class="node-card bouquet-card">
+              <div class="node-thumbnail bouquet-thumb">
+                <img src="assets/bouquet.jpg?v=3" alt="Buket Bunga Biru Cantik">
+              </div>
+              <div class="node-tag">
+                <i class="fa-solid fa-wand-magic-sparkles"></i>
+                <span>Bouquet</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 6. Spotify Music Player -->
+          <div class="carousel-item" data-index="5" id="nodeSpotify" role="button" tabindex="0" onclick="handleNodeClick('nodeSpotify')">
+            <div class="node-card spotify-card">
+              <div class="spotify-icon-box">
+                <i class="fa-solid fa-music"></i>
+              </div>
+              <div class="node-tag">
+                <i class="fa-brands fa-spotify"></i>
+                <span>Spotify</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 7. Surat Cinta -->
+          <div class="carousel-item" data-index="6" id="nodeLetter" role="button" tabindex="0" onclick="handleNodeClick('nodeLetter')">
+            <div class="node-card letter-card">
+              <div class="letter-icon-box">
+                <i class="fa-solid fa-envelope-open-text"></i>
+              </div>
+              <div class="node-tag">
+                <i class="fa-solid fa-heart"></i>
+                <span>Surat</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 8. Kue Ulang Tahun -->
+          <div class="carousel-item" data-index="7" id="nodeCake" role="button" tabindex="0" onclick="handleNodeClick('nodeCake')">
+            <div class="node-card cake-card">
+              <div class="node-thumbnail cake-thumb">
+                <img src="assets/cake_thumb.jpg" alt="Kue Ulang Tahun">
+              </div>
+              <div class="node-tag">
+                <i class="fa-solid fa-gift"></i>
+                <span>Kue Ultah</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- User Interactive Instruction Pill -->
+      <div class="guide-pill" id="guidePill">
+        <i class="fa-solid fa-circle-info"></i>
+        <p><span id="guideRecipientName">Ummah sayang</span>, pencet tiap kenangan yang mengelilingi hati itu yaa ✨</p>
+      </div>
+      
+      <!-- Customizer Trigger Button -->
+      <button id="btnOpenCustomizer" class="btn-customizer" title="Kustomisasi Pesan & Foto">
+        <i class="fa-solid fa-sliders"></i>
+      </button>
+  </section>
+
+  <!-- ==============================================
+       MODALS & DIALOGS
+  ============================================== -->
+
+  <!-- 1. Modal Preview Gambar Utuh (Stage 1) -->
+  <div id="modalPreview" class="modal-overlay">
+    <div class="modal-card modal-preview-card">
+      <button class="modal-close-btn" id="btnClosePreview">&times;</button>
+      <h3 class="modal-title">Hati Utama ✨</h3>
+      <div class="preview-img-wrapper">
+        <img src="assets/heart_puzzle.jpg" alt="Gambar Utuh Hati">
+      </div>
+      <p class="preview-caption">Bentuklah gambar hati watercolor ini dengan menggeser potongan puzzle.</p>
+    </div>
+  </div>
+
+  <!-- 2. Modal Foto Kenangan (Dynamic for Photo 1, 2, 3, 4, 5 & Kolase) -->
+  <div id="modalPhoto" class="modal-overlay">
+    <div class="modal-card modal-polaroid-card">
+      <button class="modal-close-btn" id="btnClosePhoto">&times;</button>
+      <div class="polaroid-frame">
+        <div class="polaroid-img-wrapper">
+          <img src="assets/photo1.jpg" id="modalPhotoImg" alt="Kenangan Indah">
+        </div>
+        <div class="polaroid-text">
+          <h3 id="modalPhotoTitle">Senyuman Terindah Ummah ✨</h3>
+          <p id="modalPhotoCaption">"Setiap kali melihat senyum manismu, dunia terasa begitu teduh dan damai bagaikan langit biru."</p>
+          <span class="polaroid-date" id="modalPhotoDate">Untuk Khairo Ummah Dalimunthe 💙</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. Modal Surat Cinta (Love Letter) -->
+  <div id="modalLetter" class="modal-overlay">
+    <div class="modal-card modal-letter-card">
+      <button class="modal-close-btn" id="btnCloseLetter">&times;</button>
+      <div class="letter-parchment">
+        <div class="wax-seal-badge">
+          <i class="fa-solid fa-heart"></i>
+        </div>
+        <h3 class="letter-heading">Untuk Khairo Ummah Dalimunthe,</h3>
+        <div class="letter-body">
+          <p>Selamat ulang tahun, Ummah sayangku! 💙✨</p>
+          <p>Aku tahu betapa kamu sangat menyukai warna biru. Bagiku, warna biru itu adalah cerminan dari dirimu — memberikan ketenangan yang menyejukkan hati, seindah birunya langit pagi dan sedalam birunya samudera luas.</p>
+          <p>Terima kasih sudah hadir di hidupku, membawakan ketulusan, kehangatan, dan senyuman yang selalu membuat hariku bermakna. Semoga di usiamu yang baru ini, kamu selalu diberikan kesehatan, kelancaran di setiap langkah, dan kebahagiaan yang melimpah.</p>
+          <p>Aku akan selalu ada di sini, menemani setiap langkah dan impianmu, hari ini, esok, dan selamanya.</p>
+          <p class="letter-sign">Dengan segenap cintaku yang tak terbatas,<br><strong>Dari Zull, yang Selalu Mencintaimu 💙</strong></p>
+        </div>
+        <div class="love-meter-box">
+          <div class="meter-label">Tingkat Cintaku untuk Ummah: <span class="meter-val">1000% ∞</span></div>
+          <div class="meter-bar"><div class="meter-fill" style="width: 100%; background: linear-gradient(90deg, #3b82f6, #60a5fa, #93c5fd);"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. Modal Music Player (Spotify Style - LANY Out of My League) -->
+  <div id="modalSpotify" class="modal-overlay">
+    <div class="modal-card modal-spotify-custom-card">
+      <!-- Top Navigation & Title -->
+      <div class="spotify-nav-bar">
+        <button class="btn-spotify-back" id="btnCloseSpotify">
+          <i class="fa-solid fa-chevron-left"></i> KEMBALI
+        </button>
+      </div>
+
+      <div class="spotify-modal-header">
+        <span class="spotify-header-tag">SPOTIFY</span>
+      </div>
+
+      <!-- Top Romantic Quote Card (Cream / Beige) -->
+      <div class="spotify-quote-card">
+        <div class="quote-disc-icon">
+          <div class="mini-disc-circle">
+            <div class="mini-disc-dot"></div>
+          </div>
+          <div class="equalizer-bars">
+            <span></span><span></span><span></span>
+          </div>
+        </div>
+        <div class="quote-text-content">
+          <h3 class="quote-title">Ini lagu relate banget buatku tau</h3>
+          <p class="quote-artist">LANY</p>
+        </div>
+      </div>
+
+      <!-- Dark Spotify Song Player Card (Clean No Image) -->
+      <div class="spotify-embed-card clean-spotify-card">
+        <div class="embed-right-info">
+          <div class="embed-top-row">
+            <div class="song-title-group">
+              <h3 class="embed-song-title">Out of My League</h3>
+              <p class="embed-artist-subtitle"><span class="preview-badge">Preview</span> LANY</p>
+            </div>
+            <i class="fa-brands fa-spotify spotify-embed-logo"></i>
+          </div>
+          
+          <div class="embed-action-row">
+            <button class="btn-save-spotify">
+              <i class="fa-solid fa-circle-plus"></i> Save on Spotify
+            </button>
+          </div>
+          
+          <!-- Song Progress Bar inside Embed Card -->
+          <div class="player-progress-container">
+            <span class="curr-time" id="currTime">0:00</span>
+            <div class="progress-bar-bg" id="progressBarBg">
+              <div class="progress-bar-fill" id="progressBarFill" style="width: 0%;"></div>
+            </div>
+            <span class="total-time">3:30</span>
+          </div>
+
+          <div class="embed-controls-row">
+            <button class="embed-more-btn" title="More options"><i class="fa-solid fa-ellipsis"></i></button>
+            <button class="embed-play-btn" id="spotifyPlayBtn" title="Play/Pause">
+              <i class="fa-solid fa-play" id="spotifyPlayIcon"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- 4.5. Modal Kue Ulang Tahun (Birthday Cake & Heartwarming Messages) -->
+  <div id="modalCake" class="modal-overlay">
+    <div class="modal-card modal-cake-card">
+      <button class="modal-close-btn" id="btnCloseCake">&times;</button>
+      <div class="cake-showcase-container">
+        <div class="cake-header-title">
+          <span class="cake-badge">HAPPY BIRTHDAY SAYANG 🎂💙</span>
+          <h3>Kue Ulang Tahun Spesial Ummah</h3>
+        </div>
+        
+        <!-- Interactive Cake Display -->
+        <div class="interactive-cake-wrapper" id="interactiveCakeWrapper">
+          <div class="cake-3d-visual">
+            <div class="cake-candles-row">
+              <div class="candle"><div class="candle-flame lit"></div></div>
+              <div class="candle"><div class="candle-flame lit"></div></div>
+              <div class="candle"><div class="candle-flame lit"></div></div>
+            </div>
+            <div class="cake-top-frosting">
+              <span class="frosting-decor">💙</span>
+              <span class="frosting-decor">✨</span>
+              <span class="frosting-decor">💙</span>
+            </div>
+            <div class="cake-layer layer-top">
+              <div class="layer-drip"></div>
+            </div>
+            <div class="cake-layer layer-bottom">
+              <div class="layer-drip"></div>
+            </div>
+            <div class="cake-stand"></div>
+          </div>
+          <p class="cake-tap-hint"><i class="fa-solid fa-hand-pointer"></i> Sentuh kue untuk meniup lilin & lihat keajaibannya! ✨</p>
+        </div>
+
+        <!-- Heartwarming Messages, Doa & Support Auto-Slideshow -->
+        <div class="cake-wishes-card" id="cakeWishesCard" title="Klik untuk mengganti doa">
+          <div class="wishes-section">
+            <h4><i class="fa-solid fa-heart"></i> Untuk Sayang Akoh, Khairo Ummah Dalimunthe 💙</h4>
+            
+            <div class="prayer-slideshow-box" id="prayerSlideshowBox">
+              <div class="prayer-slide active" id="prayerSlideContent">
+                <span class="prayer-tag-badge" id="prayerTagBadge">✨ Doa & Ucapan Spesial ✨</span>
+                <p class="wish-paragraph highlight-wish" id="prayerText">
+                  "Selamat Ulang Tahun, sayangku Khairo Ummah! Terima kasih sudah lahir ke dunia ini dan menjadi bagian yang paling indah dan berarti dalam hidupku. Senyuman manismu adalah kebahagiaanku."
+                </p>
+              </div>
+            </div>
+
+            <!-- Dots Indicator for Auto Slideshow -->
+            <div class="prayer-dots-container" id="prayerDotsContainer">
+              <span class="dot active"></span>
+              <span class="dot"></span>
+              <span class="dot"></span>
+              <span class="dot"></span>
+              <span class="dot"></span>
+            </div>
+
+            <div class="wish-footer">
+              <span class="wish-sign">Dengan Cinta & Doa Abadi,<br><strong>Dari Zull, yang Selalu Ada Untukmu 💙</strong></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. Modal Bouquet Bunga -->
+  <div id="modalBouquet" class="modal-overlay">
+    <div class="modal-card modal-bouquet-card">
+      <button class="modal-close-btn" id="btnCloseBouquet">&times;</button>
+      <div class="bouquet-showcase">
+        <div class="bouquet-big-img">
+          <img src="assets/bouquet.jpg?v=2" alt="Buket Bunga Biru Favorit Ummah">
+        </div>
+        <h3 class="bouquet-title">Buket Biru Abadi untuk Ummah 💙</h3>
+        <p class="bouquet-desc">Karena warna favoritmu adalah biru, buket mawar biru dan hydrangea ini dirangkai khusus untukmu. Birunya melambangkan kesetiaan, ketenangan jiwa, dan cintaku yang tak bertepi kepadamu.</p>
+        <div class="interactive-petal-game">
+          <p class="petal-prompt">Ketuk untuk mengambil kelopak keberuntungan birumu:</p>
+          <button id="btnPickPetal" class="btn-pick-petal" style="background: linear-gradient(135deg, #2563eb, #3b82f6); box-shadow: 0 4px 15px rgba(37, 99, 235, 0.4);">💙 Petik Satu Kelopak</button>
+          <div id="petalMessage" class="petal-message-box" style="color: #93c5fd;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6. Modal YouTube Video -->
+  <div id="modalYoutube" class="modal-overlay">
+    <div class="modal-card modal-youtube-card">
+      <button class="modal-close-btn" id="btnCloseYoutube">&times;</button>
+      <h3 class="video-modal-title">Video Kenangan Terindah 🎬</h3>
+      <div class="video-container">
+        <div class="custom-video-player" id="customVideoPlayer">
+          <img src="assets/photo2.jpg" alt="Video Thumbnail" class="video-thumb-img" id="videoCoverImg">
+          <div class="video-play-overlay" id="videoPlayOverlay">
+            <div class="big-play-circle" style="background: rgba(37, 99, 235, 0.85); box-shadow: 0 0 25px rgba(37, 99, 235, 0.7);"><i class="fa-solid fa-play"></i></div>
+            <p>Putar Video Kenangan Kita</p>
+          </div>
+          <div class="video-playing-state hidden" id="videoPlayingState">
+            <div class="video-slideshow-reel">
+              <img src="assets/photo1.jpg" class="active-slide" alt="Slide 1">
+              <img src="assets/photo2.jpg" alt="Slide 2">
+            </div>
+            <div class="video-caption-overlay">
+              <p>Momen-momen manis bersama Ummah tersayang 💙</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 7. Customizer Drawer / Modal -->
+  <div id="modalCustomizer" class="modal-overlay">
+    <div class="modal-card modal-customizer-card">
+      <button class="modal-close-btn" id="btnCloseCustomizer">&times;</button>
+      <h3 class="customizer-title"><i class="fa-solid fa-heart-circle-bolt"></i> Personalisasi Hadiah</h3>
+      <p class="customizer-sub">Ubah nama dan pesan kapan saja!</p>
+      
+      <div class="form-group">
+        <label for="inputName">Nama Panggilan Pasangan:</label>
+        <input type="text" id="inputName" value="Ummah" placeholder="Contoh: Ummah / Khairo Ummah">
+      </div>
+
+      <div class="form-group">
+        <label for="inputBottomMsg">Pesan Teks Bagian Bawah:</label>
+        <input type="text" id="inputBottomMsg" value="Ummah sayang, pencet tiap kenangan yang mengelilingi hati itu yaa ✨">
+      </div>
+
+      <button id="btnSaveCustomizer" class="btn-save-customizer">Simpan & Perbarui</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
